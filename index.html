@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Landing page built with HTML, Vue.js and Tailwind CSS" />
+    <title>บริการแล็บ — ทำแล็บ วิเคราะผล ทดสอบ</title>
+    <script>
+      // Tailwind Play CDN
+      if (!window.tailwind) {
+        document.write('<script src="https://cdn.tailwindcss.com"><\/script>')
+      }
+    </script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: '#6366F1'
+            }
+          }
+        }
+      }
+    </script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  </head>
+  <body class="antialiased text-gray-800 bg-gradient-to-b from-white to-gray-50">
+    <div id="app">
+      <!-- Navbar -->
+      <header class="bg-white shadow-sm">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+          <a class="text-xl font-semibold text-primary">LabWorks</a>
+          <nav class="hidden md:flex gap-6 items-center text-sm">
+            <a href="#services" class="hover:text-primary">บริการ</a>
+            <a href="#equipment" class="hover:text-primary">อุปกรณ์</a>
+            <a href="#contact" class="hover:text-primary">ติดต่อ</a>
+            <button @click="scrollToContact" class="ml-4 px-4 py-2 rounded-md bg-primary text-white text-sm">ขอใบเสนอราคา</button>
+          </nav>
+          <button class="md:hidden" @click="navOpen = !navOpen" aria-label="Toggle menu">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+        <div v-if="navOpen" class="md:hidden px-6 pb-4">
+          <a href="#services" class="block py-2">บริการ</a>
+          <a href="#equipment" class="block py-2">อุปกรณ์</a>
+          <a href="#contact" class="block py-2">ติดต่อ</a>
+        </div>
+      </header>
+
+      <!-- Hero -->
+      <main>
+        <section class="pt-12 pb-16">
+          <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+            <div>
+              <h1 class="text-4xl md:text-5xl font-extrabold leading-tight">บริการแล็บครบวงจร สำหรับงานวิจัยและการทดสอบ</h1>
+              <p class="mt-4 text-gray-600">เราช่วยวิเคราะห์ตัวอย่าง ทดสอบคุณภาพ และให้คำปรึกษาเชิงเทคนิค ด้วยอุปกรณ์มาตรฐานและทีมผู้เชี่ยวชาญ</p>
+              <div class="mt-6 flex gap-3">
+                <button @click="scrollToContact" class="px-6 py-3 rounded-md bg-primary text-white font-medium">ขอใบเสนอราคา</button>
+                <button @click="secondaryCta" class="px-6 py-3 rounded-md border border-gray-200">ดูบริการ</button>
+              </div>
+              <ul class="mt-6 text-sm text-gray-500 space-y-2">
+                <li>• วิเคราะห์โดยผู้เชี่ยวชาญ</li>
+                <li>• รายงานผลละเอียด พร้อมคำแนะนำ</li>
+                <li>• รองรับตัวอย่างหลากหลายประเภท</li>
+              </ul>
+            </div>
+            <div class="rounded-lg bg-gradient-to-tr from-primary/10 to-white p-6">
+              <div class="h-64 bg-white rounded-lg shadow-md overflow-hidden">
+                <img src="static/imgs/IMG_9588.jpg" alt="ตัวอย่างผลการทดสอบ" class="w-full h-full object-cover" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Services -->
+        <section id="services" class="py-12">
+          <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-2xl font-bold">บริการของเรา</h2>
+            <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div class="p-6 bg-white rounded-lg shadow-sm">
+                <h3 class="font-semibold">การวิเคราะห์ตัวอย่าง</h3>
+                <p class="mt-2 text-sm text-gray-600">การทดสอบเคมี ชีวภาพ และจุลชีววิทยา พร้อมรายงานผล</p>
+              </div>
+              <div class="p-6 bg-white rounded-lg shadow-sm">
+                <h3 class="font-semibold">การทดสอบคุณภาพ</h3>
+                <p class="mt-2 text-sm text-gray-600">ตรวจสอบมาตรฐานผลิตภัณฑ์และการปนเปื้อน</p>
+              </div>
+              <div class="p-6 bg-white rounded-lg shadow-sm">
+                <h3 class="font-semibold">ให้คำปรึกษาทางวิชาการ</h3>
+                <p class="mt-2 text-sm text-gray-600">ออกแบบการทดสอบและช่วยตีความผล</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Equipment -->
+        <section id="equipment" class="py-12 bg-gray-50">
+          <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-2xl font-bold">อุปกรณ์เด่น</h2>
+            <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div class="p-6 bg-white rounded-lg shadow-sm flex items-start gap-4">
+                <div class="text-primary"><strong>L</strong></div>
+                <div>
+                  <h3 class="font-semibold">เครื่องสเปกโตรโฟโตมิเตอร์</h3>
+                  <p class="text-sm text-gray-600">เหมาะสำหรับการวิเคราะห์ปริมาณสารและการทดสอบความบริสุทธิ์</p>
+                </div>
+              </div>
+              <div class="p-6 bg-white rounded-lg shadow-sm flex items-start gap-4">
+                <div class="text-primary"><strong>C</strong></div>
+                <div>
+                  <h3 class="font-semibold">เครื่องโครมาโทกราฟี</h3>
+                  <p class="text-sm text-gray-600">แยกและวิเคราะห์ส่วนประกอบของตัวอย่าง</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Contact / Booking Form -->
+        <section id="contact" class="py-12">
+          <div class="max-w-3xl mx-auto px-6">
+            <h2 class="text-2xl font-bold">ติดต่อ / ขอใบเสนอราคา</h2>
+            <p class="text-sm text-gray-600 mt-2">กรอกข้อมูลด้านล่าง ทีมงานจะติดต่อกลับภายใน 2 วันทำการ</p>
+
+            <form @submit.prevent="submitForm" class="mt-6 bg-white p-6 rounded-lg shadow-sm space-y-4">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <input v-model="form.name" type="text" placeholder="ชื่อผู้ติดต่อ" class="w-full p-3 border rounded" />
+                <input v-model="form.email" type="email" placeholder="อีเมล" class="w-full p-3 border rounded" />
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <select v-model="form.service" class="w-full p-3 border rounded">
+                  <option value="">เลือกบริการ</option>
+                  <option>การวิเคราะห์ตัวอย่าง</option>
+                  <option>การทดสอบคุณภาพ</option>
+                  <option>ให้คำปรึกษา</option>
+                </select>
+                <input v-model="form.date" type="date" class="w-full p-3 border rounded" />
+              </div>
+              <textarea v-model="form.message" rows="4" placeholder="รายละเอียดเพิ่มเติม" class="w-full p-3 border rounded"></textarea>
+              <div class="flex items-center justify-between">
+                <div class="text-sm text-red-600" v-if="error">{{ error }}</div>
+                <button type="submit" class="px-5 py-2 rounded-md bg-primary text-white">ส่งคำขอ</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- Features -->
+        <section id="features" class="py-12">
+          <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-2xl font-bold">Features</h2>
+            <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div class="p-6 bg-white rounded-lg shadow-sm">
+                <h3 class="font-semibold">Fast to start</h3>
+                <p class="mt-2 text-sm text-gray-600">Use the CDN to prototype fast without a build step.</p>
+              </div>
+              <div class="p-6 bg-white rounded-lg shadow-sm">
+                <h3 class="font-semibold">Responsive</h3>
+                <p class="mt-2 text-sm text-gray-600">Layouts that adapt across devices.</p>
+              </div>
+              <div class="p-6 bg-white rounded-lg shadow-sm">
+                <h3 class="font-semibold">Customizable</h3>
+                <p class="mt-2 text-sm text-gray-600">Tailwind utilities make it easy to tweak styles.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CTA band -->
+        <section class="py-12 bg-gradient-to-r from-primary/5 to-white">
+          <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div>
+              <h3 class="text-lg font-semibold">Ready to ship?</h3>
+              <p class="text-sm text-gray-600">Start building with the minimal stack today.</p>
+            </div>
+            <div>
+              <button @click="primaryCta" class="px-5 py-2 rounded-md bg-primary text-white">Try it now</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="mt-12 py-8 border-t">
+          <div class="max-w-6xl mx-auto px-6 text-sm text-gray-500 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div>© <span id="year">2026</span> LabWorks. All rights reserved.</div>
+            <div class="flex gap-4">
+              <a href="#" class="hover:text-primary">นโยบายความเป็นส่วนตัว</a>
+              <a href="#contact" class="hover:text-primary">ติดต่อ</a>
+            </div>
+          </div>
+        </footer>
+      </main>
+    </div>
+
+    <script>
+      const { createApp } = Vue
+      createApp({
+        data() {
+          return { navOpen: false, error: '', form: { name: '', email: '', service: '', date: '', message: '' } }
+        },
+        methods: {
+          scrollToContact() { document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }) },
+          secondaryCta() { this.scrollToContact() },
+          validateEmail(email) { return /\S+@\S+\.\S+/.test(email) },
+          submitForm() {
+            this.error = ''
+            if (!this.form.name || !this.form.email || !this.form.service) {
+              this.error = 'กรุณากรอกชื่อ อีเมล และเลือกบริการ'
+              return
+            }
+            if (!this.validateEmail(this.form.email)) {
+              this.error = 'รูปแบบอีเมลไม่ถูกต้อง'
+              return
+            }
+            // Simulate submit
+            console.log('ส่งคำขอ', this.form)
+            alert('คำขอของคุณถูกส่งแล้ว ทีมงานจะติดต่อกลับเร็วๆ นี้')
+            this.form = { name: '', email: '', service: '', date: '', message: '' }
+          }
+        }
+      }).mount('#app')
+      // set footer year
+      document.getElementById('year').textContent = new Date().getFullYear()
+    </script>
+  </body>
+</html>
